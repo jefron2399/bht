@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgPipe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0f7ff"/>
+      <stop offset="100%" stop-color="#d0e2ff"/>
+    </linearGradient>
+    <linearGradient id="pvcGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="80%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="bluePipe" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="30%" stop-color="#1d4ed8"/>
+      <stop offset="70%" stop-color="#1e40af"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <filter id="shadowPipe" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="400" fill="url(#bgPipe)"/>
+
+  <!-- Background Decorative Grid -->
+  <path d="M 0 100 L 600 100 M 0 200 L 600 200 M 0 300 L 600 300 M 150 0 L 150 400 M 300 0 L 300 400 M 450 0 L 450 400" stroke="#163b8c" stroke-width="1" opacity="0.08"/>
+
+  <!-- Shadow -->
+  <ellipse cx="300" cy="330" rx="230" ry="20" fill="#0b1730" opacity="0.2" filter="blur(6px)"/>
+
+  <!-- Pipes Group -->
+  <g filter="url(#shadowPipe)">
+    <!-- Back Pipe (Grey PVC 110mm) -->
+    <g transform="translate(40, 110) rotate(-6, 250, 40)">
+      <rect x="0" y="20" width="480" height="60" rx="4" fill="url(#pvcGrad)"/>
+      <rect x="0" y="14" width="35" height="72" rx="6" fill="url(#pvcGrad)"/>
+      <text x="250" y="56" fill="#334155" font-family="sans-serif" font-weight="800" font-size="16" letter-spacing="3">SABS 110mm CLASS 3 DRAINAGE PIPE</text>
+    </g>
+
+    <!-- Front Pipe (Blue High Pressure 20mm/50mm) -->
+    <g transform="translate(70, 190) rotate(4, 250, 40)">
+      <rect x="0" y="20" width="460" height="50" rx="4" fill="url(#bluePipe)"/>
+      <rect x="425" y="15" width="35" height="60" rx="6" fill="url(#bluePipe)"/>
+      <text x="220" y="51" fill="#ffffff" font-family="sans-serif" font-weight="800" font-size="15" letter-spacing="2">BHT PVC PRESSURE PIPE 20mm PN16</text>
+    </g>
+
+    <!-- Pipe Fitting (Elbow) -->
+    <g transform="translate(410, 150)">
+      <path d="M 0 0 C 40 0, 70 30, 70 70 L 70 120 L 20 120 L 20 70 C 20 50, 0 40, 0 40 Z" fill="url(#bluePipe)"/>
+      <rect x="-5" y="-5" width="25" height="45" rx="4" fill="#1d4ed8"/>
+      <rect x="15" y="110" width="60" height="20" rx="4" fill="#1d4ed8"/>
+    </g>
+  </g>
+
+  <!-- Spec Tag -->
+  <g transform="translate(50, 40)">
+    <rect x="0" y="0" width="160" height="55" rx="8" fill="#163b8c"/>
+    <text x="80" y="24" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="15" text-anchor="middle">20mm &amp; 110mm</text>
+    <text x="80" y="42" fill="#60a5fa" font-family="sans-serif" font-weight="700" font-size="12" text-anchor="middle">SABS APPROVED PVC</text>
+  </g>
+</svg>

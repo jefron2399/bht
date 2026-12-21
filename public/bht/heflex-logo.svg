@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 50" fill="none">
+  <!-- Laptop & Flying Pixels Icon (Heflex IT Logo) -->
+  <g transform="translate(4, 3)">
+    <!-- Laptop Base -->
+    <path d="M 0 34 L 7 34 L 11 41 L 37 41 L 41 34 L 48 34 L 44 42 C 43.5 43 42 44 40.5 44 L 7.5 44 C 6 44 4.5 43 4 42 Z" fill="#ffffff"/>
+    <path d="M 2 34 L 46 34 L 42 41 L 6 41 Z" fill="#000000"/>
+    <!-- Touchpad -->
+    <path d="M 18 36 L 30 36 L 29 39 L 19 39 Z" fill="#ffffff"/>
+
+    <!-- Laptop Screen Frame -->
+    <rect x="4" y="8" width="38" height="26" rx="3" fill="none" stroke="#ffffff" stroke-width="3"/>
+
+    <!-- Flying Pixel Squares (Orange #f26522 & Black/White) -->
+    <!-- Large Orange Top Right -->
+    <rect x="38" y="0" width="10" height="10" rx="1" fill="#f26522"/>
+    <!-- Medium Orange -->
+    <rect x="31" y="8" width="7" height="7" rx="1" fill="#f26522"/>
+    <!-- Small Orange 1 -->
+    <rect x="29" y="22" width="5" height="5" rx="0.5" fill="#f26522"/>
+    <!-- Small Orange 2 -->
+    <rect x="23" y="24" width="4" height="4" rx="0.5" fill="#f26522"/>
+    <!-- Medium Orange Low -->
+    <rect x="30" y="22" width="6" height="6" rx="0.5" fill="#f26522"/>
+
+    <!-- Black/White Flying Squares -->
+    <rect x="32" y="2" width="5" height="5" rx="0.5" fill="#ffffff"/>
+    <rect x="25" y="11" width="4" height="4" rx="0.5" fill="#ffffff"/>
+    <rect x="27" y="17" width="5" height="5" rx="0.5" fill="#ffffff"/>
+    <rect x="37" y="17" width="8" height="8" rx="1" fill="#ffffff"/>
+    <rect x="18" y="25" width="4" height="4" rx="0.5" fill="#ffffff"/>
+  </g>
+
+  <!-- Brand Typography -->
+  <text x="58" y="25" font-family="'Manrope', ui-sans-serif, system-ui, sans-serif" font-weight="900" font-size="15" letter-spacing="0.5" fill="#ffffff">
+    heflex<tspan fill="#f26522">it</tspan>service.co.za
+  </text>
+  <text x="58" y="37" font-family="'Manrope', ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="8" letter-spacing="1.5" fill="#f26522">
+    IT SERVICES &amp; ACADEMY
+  </text>
+</svg>
