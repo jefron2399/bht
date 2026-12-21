@@ -43,7 +43,9 @@ const nextConfig: NextConfig = {
   },
   enablePrerenderSourceMaps: false,
   experimental: {
-    cpus: 2,
+    cpus: 1,
+    webpackBuildWorker: true,
+    webpackMemoryOptimizations: true,
   },
 }
 
