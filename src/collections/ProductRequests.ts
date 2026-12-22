@@ -115,7 +115,7 @@ export const ProductRequests: CollectionConfig = {
     { name: 'product', type: 'relationship', relationTo: 'products', filterOptions: { listed: { equals: true } }, access: { update: () => false } },
     { name: 'productName', label: 'Requested item (at submission)', type: 'text', admin: { readOnly: true }, access: { create: () => false, update: () => false } },
     { name: 'quantity', type: 'number', min: 1, max: 100000 },
-    { name: 'message', type: 'textarea', maxLength: 1600 },
+    { name: 'message', type: 'textarea', maxLength: 1600, admin: { rows: 3 } },
     {
       name: 'status',
       type: 'select',

@@ -66,10 +66,9 @@ body {
   margin-bottom: 1.75rem !important;
 }
 
-/* 4. High-Contrast Field Labels */
+/* Keep the dedicated login card readable in both admin themes. */
 .template-minimal label,
-.template-minimal .field-label,
-.field-type label {
+.template-minimal .field-label {
   color: #0f172a !important;
   font-weight: 700 !important;
   font-size: 0.875rem !important;
@@ -77,12 +76,7 @@ body {
   display: block !important;
 }
 
-/* 5. Input Fields Styling (Dark Text, Light Background) */
-input[type="email"],
-input[type="password"],
-input[type="text"],
-.input input,
-.field-type input,
+/* Login-only inputs. Admin collection fields use Payload's theme tokens. */
 .template-minimal input[type="email"],
 .template-minimal input[type="password"],
 .template-minimal input[type="text"],
@@ -98,11 +92,7 @@ input[type="text"],
   box-sizing: border-box !important;
 }
 
-/* Force dark text and white background on Chrome / Edge autofill */
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active,
+/* Keep browser autofill readable on the dedicated login card. */
 .template-minimal input:-webkit-autofill,
 .template-minimal input:-webkit-autofill:hover,
 .template-minimal input:-webkit-autofill:focus,
@@ -113,10 +103,6 @@ input:-webkit-autofill:active,
   color: #0f172a !important;
 }
 
-input[type="email"]:focus,
-input[type="password"]:focus,
-input[type="text"]:focus,
-.input input:focus,
 .template-minimal input:focus {
   background-color: #ffffff !important;
   color: #0f172a !important;
