@@ -3,7 +3,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import type { Metadata } from 'next'
 import StorefrontProductDetail from './product-detail-view'
-import { catalogTag } from '@/lib/bht'
+import { catalogTag, categories as builtInCategories } from '@/lib/bht'
 import type { CatalogProduct } from '../../storefront'
 
 export const revalidate = 300
@@ -46,11 +46,15 @@ async function getProductAndCatalog(idStr: string) {
     })
 
     const mapDoc = (doc: any): CatalogProduct => {
-      const { id, name, sku, category, description, image, imageUrl, availability, price, unit, sample } = doc
+      const { id, name, sku, category, categoryRef, description, image, imageUrl, availability, price, unit, sample } = doc
+      const categoryValue = typeof categoryRef === 'object' && categoryRef?.slug ? categoryRef.slug : category
+      const categoryLabel = typeof categoryRef === 'object' && categoryRef?.name
+        ? categoryRef.name
+        : builtInCategories.find(item => item.value === category)?.label || category
       const imgUrl = typeof image === 'object' && image?.url ? image.url : (typeof imageUrl === 'string' && imageUrl.trim() ? imageUrl.trim() : null)
       const imgAlt = typeof image === 'object' && image?.alt ? image.alt : name
       return {
-        id, name, sku, category, description, availability, price, unit, sample,
+        id, name, sku, category: categoryValue, categoryLabel, description, availability, price, unit, sample,
         image: imgUrl ? { url: imgUrl, alt: imgAlt } : null,
       }
     }

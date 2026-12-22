@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react'
-import { address, backupEmail, categories, contactEmail, facebook, getFallbackImage, mapLink, phoneDisplay, phoneTel, stockOptions, whatsappLink } from '@/lib/bht'
+import { address, backupEmail, contactEmail, facebook, getFallbackImage, mapLink, phoneDisplay, phoneTel, stockOptions, whatsappLink } from '@/lib/bht'
 import type { CatalogProduct, QuoteItem } from '../../storefront'
 import { sendRequest } from '../../request-action'
 
@@ -88,7 +88,7 @@ export default function StorefrontProductDetail({ initialProduct, catalog }: { i
   const [pending, start] = useTransition()
 
   const isInBasket = basket.some(item => item.product.id === product.id)
-  const categoryLabel = categories.find(c => c.value === product.category)?.label || product.category
+  const categoryLabel = product.categoryLabel
   const stockLabel = stockOptions.find(o => o.value === product.availability)?.label || 'Check availability'
 
   const relatedProducts = catalog
@@ -372,7 +372,7 @@ export default function StorefrontProductDetail({ initialProduct, catalog }: { i
                     />
                   </Link>
                   <div className="flex grow flex-col p-4">
-                    <span className="text-[11px] font-bold text-bht-blue uppercase">{categories.find(c => c.value === item.category)?.label}</span>
+                    <span className="text-[11px] font-bold text-bht-blue uppercase">{item.categoryLabel}</span>
                     <Link href={`/products/${item.id}`} className="mt-1 text-base font-extrabold text-bht-ink hover:text-bht-blue line-clamp-1">{item.name}</Link>
                     <p className="mt-1 text-xs text-bht-muted line-clamp-2">{item.description}</p>
                     <div className="mt-auto pt-3 flex items-center justify-between">

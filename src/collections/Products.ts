@@ -9,7 +9,7 @@ export const Products: CollectionConfig = {
   admin: {
     group: 'BHT Store',
     useAsTitle: 'name',
-    defaultColumns: ['name', 'sku', 'category', 'availability', 'price', 'listed', 'sample'],
+    defaultColumns: ['name', 'sku', 'categoryRef', 'availability', 'price', 'listed', 'sample'],
   },
   access: {
     read: ({ req }) => req.user?.collection === 'admins' || { listed: { equals: true } },
@@ -24,7 +24,8 @@ export const Products: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true, maxLength: 100 },
     { name: 'sku', label: 'SKU / Item code', type: 'text', required: true, unique: true, maxLength: 60 },
-    { name: 'category', type: 'select', required: true, index: true, options: categories.map(({ value, label }) => ({ value, label })) },
+    { name: 'category', type: 'select', index: true, options: categories.map(({ value, label }) => ({ value, label })), admin: { hidden: true } },
+    { name: 'categoryRef', label: 'Category', type: 'relationship', relationTo: 'categories', index: true, admin: { description: 'Choose the category shown in the storefront.' } },
     { name: 'description', type: 'textarea', required: true, maxLength: 1600 },
     { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Upload a media file, OR enter an Image URL link below.' } },
     { name: 'imageUrl', label: 'Image URL (link)', type: 'text', admin: { description: 'Direct image link (e.g. https://... or /bht/sample.jpg). Used if no uploaded file is selected.' } },

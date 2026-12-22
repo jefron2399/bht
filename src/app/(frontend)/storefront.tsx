@@ -3,11 +3,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from 'react'
-import { address, backupEmail, categories, contactEmail, facebook, getFallbackImage, mapLink, phoneDisplay, phoneTel, stockOptions, whatsappLink } from '@/lib/bht'
+import { address, backupEmail, contactEmail, facebook, getFallbackImage, mapLink, phoneDisplay, phoneTel, stockOptions, whatsappLink } from '@/lib/bht'
 import type { Product } from '@/payload-types'
 import { sendRequest } from './request-action'
 
-export type CatalogProduct = Pick<Product, 'id' | 'name' | 'sku' | 'category' | 'description' | 'availability' | 'price' | 'unit' | 'sample'> & {
+export type CatalogCategory = { value: string; label: string; icon: string }
+
+export type CatalogProduct = Pick<Product, 'id' | 'name' | 'sku' | 'description' | 'availability' | 'price' | 'unit' | 'sample'> & {
+  category: string
+  categoryLabel: string
   image: { url: string; alt: string } | null
 }
 
@@ -140,7 +144,7 @@ function ProductCard({
         </div>
       </div>
       <div className="flex grow flex-col px-4 pt-4 pb-4">
-        <p className="text-xs font-bold tracking-[.06em] text-bht-blue uppercase">{categories.find(item => item.value === product.category)?.label}{product.sample ? ' · Sample' : ''}</p>
+        <p className="text-xs font-bold tracking-[.06em] text-bht-blue uppercase">{product.categoryLabel}{product.sample ? ' · Sample' : ''}</p>
         <h3 onClick={onViewDetails} className="mt-1 cursor-pointer text-[18px] leading-tight font-extrabold wrap-break-word hover:text-bht-blue">{product.name}</h3>
         <p className="mt-2 mb-3 text-sm leading-6 wrap-break-word text-bht-muted line-clamp-2">{product.description}</p>
 
@@ -252,7 +256,7 @@ function RequestForm({
   )
 }
 
-export default function Storefront({ products, unavailable = false }: { products: CatalogProduct[]; unavailable?: boolean }) {
+export default function Storefront({ products, categories, unavailable = false }: { products: CatalogProduct[]; categories: CatalogCategory[]; unavailable?: boolean }) {
   const [category, setCategory] = useState<string>('all')
   const [query, setQuery] = useState('')
   const [stock, setStock] = useState(false)
@@ -298,7 +302,7 @@ export default function Storefront({ products, unavailable = false }: { products
   const filtered = products.filter(product =>
     (category === 'all' || product.category === category) &&
     (!stock || (!product.sample && ['in-stock', 'low-stock'].includes(product.availability))) &&
-    (!needle || `${product.name} ${product.description} ${product.sku} ${categories.find(item => item.value === product.category)?.label}`.toLowerCase().includes(needle)),
+    (!needle || `${product.name} ${product.description} ${product.sku} ${product.categoryLabel}`.toLowerCase().includes(needle)),
   )
 
   const sortedProducts = [...filtered].sort((a, b) => {
@@ -699,7 +703,7 @@ export default function Storefront({ products, unavailable = false }: { products
                   <span className="size-1.5 rounded-full bg-current" />{stockOptions.find(option => option.value === detailProduct.availability)?.label}
                 </span>
                 <h2 id="detail-title" className="mt-2 text-2xl font-extrabold text-bht-ink">{detailProduct.name}</h2>
-                <p className="text-xs font-bold text-bht-blue uppercase">{categories.find(item => item.value === detailProduct.category)?.label} · SKU: {detailProduct.sku}</p>
+                <p className="text-xs font-bold text-bht-blue uppercase">{detailProduct.categoryLabel} · SKU: {detailProduct.sku}</p>
               </div>
               <button autoFocus type="button" aria-label="Close details" onClick={() => detailDialog.current?.close()} className="grid size-10 shrink-0 cursor-pointer place-items-center rounded text-bht-blue hover:bg-[#edf2fc]">
                 <Icon name="close" />

@@ -6,6 +6,7 @@ import { en as adminLanguage } from '@payloadcms/translations/languages/en'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import { Admins } from './collections/Admins'
+import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
@@ -67,6 +68,7 @@ export default buildConfig({
   },
   collections: [
     Admins,
+    Categories,
     {
       ...Media,
       upload: {

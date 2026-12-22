@@ -157,6 +157,7 @@ export interface Config {
   blocks: {};
   collections: {
     admins: Admin;
+    categories: Category;
     media: Media;
     folders: Folder;
     tags: Tag;
@@ -171,6 +172,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     admins: AdminsSelect<false> | AdminsSelect<true>;
+    categories: CategoriesSelect<false> | CategoriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
@@ -270,6 +272,29 @@ export interface Admin {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories".
+ */
+export interface Category {
+  id: number;
+  name: string;
+  /**
+   * Lowercase URL style identifier, for example building-materials.
+   */
+  slug: string;
+  icon: 'box' | 'brick' | 'hammer' | 'pipe' | 'bolt' | 'roller' | 'leaf';
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
@@ -360,7 +385,11 @@ export interface Product {
   id: number;
   name: string;
   sku: string;
-  category: 'building' | 'tools' | 'plumbing' | 'electrical' | 'paint' | 'garden';
+  category?: ('building' | 'tools' | 'plumbing' | 'electrical' | 'paint' | 'garden') | null;
+  /**
+   * Choose the category shown in the storefront.
+   */
+  categoryRef?: (number | null) | Category;
   description: string;
   /**
    * Upload a media file, OR enter an Image URL link below.
@@ -444,6 +473,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'admins';
         value: number | Admin;
+      } | null)
+    | ({
+        relationTo: 'categories';
+        value: number | Category;
       } | null)
     | ({
         relationTo: 'media';
@@ -562,6 +595,19 @@ export interface AdminsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "categories_select".
+ */
+export interface CategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  icon?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -633,6 +679,7 @@ export interface ProductsSelect<T extends boolean = true> {
   name?: T;
   sku?: T;
   category?: T;
+  categoryRef?: T;
   description?: T;
   image?: T;
   imageUrl?: T;
@@ -747,7 +794,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'admins' | 'media' | 'folders' | 'tags' | 'products' | 'product-requests';
+    relatedCollection: 'admins' | 'categories' | 'media' | 'folders' | 'tags' | 'products' | 'product-requests';
     where?:
       | {
           [k: string]: unknown;
@@ -769,7 +816,8 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags' | 'products' | 'product-requests')[] | null;
+    excludedCollections?:
+      ('admins' | 'categories' | 'media' | 'folders' | 'tags' | 'products' | 'product-requests')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
